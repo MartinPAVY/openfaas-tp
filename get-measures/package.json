@@ -1,0 +1,11 @@
+{
+  "name": "get-measures",
+  "version": "1.0.0",
+  "main": "handler.js",
+  "scripts": {
+    "test": "echo 'No tests' && exit 0"
+  },
+  "dependencies": {
+    "pg": "^8.11.0"
+  }
+}

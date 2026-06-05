@@ -1,0 +1,33 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://localhost:8080
+
+functions:
+  ingest-sensor:
+    lang: node18
+    handler: ./ingest-sensor
+    image: martinpavy/ingest-sensor:latest
+    labels:
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"
+    environment:
+      PG_HOST: postgres.iot-platform.svc.cluster.local
+
+  get-measures:
+    lang: node18
+    handler: ./get-measures
+    image: martinpavy/get-measures:latest
+    environment:
+      PG_HOST: postgres.iot-platform.svc.cluster.local
+
+  ingest-sensor-v2:
+    lang: node18
+    handler: ./ingest-sensor-v2
+    image: martinpavy/ingest-sensor-v2:latest
+    labels:
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"
+# scale.target limité à la versio pro, c'est pas idéal en prod ça
+    environment:
+      PG_HOST: postgres.iot-platform.svc.cluster.local
